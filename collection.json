@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "refresh.py"
+  ],
+  "scope": "Toronto’s register supplies ward totals. The 2021 Census supplies a fixed housing benchmark.",
+  "selector": "pick",
+  "source": "https://open.toronto.ca/dataset/short-term-rentals-registration/"
+}

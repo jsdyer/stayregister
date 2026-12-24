@@ -1,40 +1,61 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map Toronto short-term rental registrations by ward | Stay Register</title>
+<meta name="description" content="Explore Toronto’s short-term rental registrations by ward, compare counts with 2021 dwelling totals and follow changes in the city register.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
 </head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<body>
+<header><div class="wrap">
+<nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a> / <strong>Stay Register</strong><span>By Jeffrey Dyer</span></nav>
+<div class="eyebrow">Toronto &nbsp; / &nbsp; Short-term rentals</div>
+<h1>Where are the short‑term rentals?</h1>
+<p>Pick a Toronto ward to see how many registrations it has. Then allow for the number of homes and see who moves up the list.</p>
+<small>No account · No tracking · Official sources</small></div></header>
+<main class="wrap">
+<noscript>This map needs JavaScript. Download the <a href="registrations.csv">ward table</a> or <a href="property-types.csv">property types</a> instead.</noscript>
+<section aria-labelledby="mapTitle">
+<div class="row"><h2 id="mapTitle">Toronto’s rental register</h2><b id="total"></b></div>
+<div class="controls">
+<div><label for="pick">Ward</label><select id="pick"></select></div>
+<div><label for="mode">Measure</label><select id="mode"><option value="count">Count</option><option value="rate">Per 1,000 homes</option></select></div>
+<div><label for="when">City file date</label><select id="when"></select></div>
+</div>
+<div class="grid">
+<figure><svg id="map" role="group" aria-label="Toronto wards. Select a shape or use the ward list above."></svg><figcaption id="key"></figcaption></figure>
+<div class="inset" id="result" aria-live="polite">
+<div class="eyebrow" id="rank"></div>
+<h3 id="chosen"></h3>
+<strong class="number" id="amount"></strong>
+<div id="unit"></div><hr>
+<div class="counter"><div><div class="metric">City share</div><strong id="share"></strong></div><div><div class="metric">2021 homes</div><strong id="homes"></strong></div></div>
+<p id="context"></p>
+</div>
+</div>
+<p class="hint" id="limits">A registration can cover a room or an entire home. The city file tells us nothing about nights booked. The map uses the 25 city wards, with north at the top.</p>
+<p class="hint"><a href="https://open.toronto.ca/dataset/short-term-rentals-registration/">Toronto Open Data</a> · <span id="fresh"></span> · <a href="registrations.csv" download>Ward data (CSV)</a></p>
+</section>
+<section><h2>How have the counts changed?</h2>
+<div id="compare" class="controls"><div><label for="base">Compare to</label><select id="base"></select></div><div><label for="end">Through</label><select id="end"></select></div></div>
+<p id="history" aria-live="polite"></p>
+<div id="trend" class="bars"></div>
+<p class="hint">A net change can include additions, expirations or corrections. There’s no way to tell from these totals whether a home returned to long-term rental.</p>
+</section>
+<section><h2>All 25 wards, side by side</h2><p id="caption"></p>
+<div class="controls"><div><label for="filter">Find a ward</label><input id="filter" type="search" placeholder="Try Scarborough"></div><div><label for="sort">Order</label><select id="sort"><option value="high">Highest first</option><option value="low">Lowest first</option><option value="ward">Ward number</option></select></div></div>
+<div class="bars" id="list"></div></section>
+<section><h2>What kinds of properties are registered?</h2>
+<p id="typesNote"></p>
+<div class="bars" id="types"></div>
+<p class="hint">These citywide categories describe the same register as the map. The archive combines rare types with another category to avoid singling out small groups. <a href="property-types.csv" download>Download the citywide mix (CSV)</a>.</p>
+</section>
+<details><summary>How to read the map and check the sources</summary>
+<p>Count one row per unique registration in the <a href="https://open.toronto.ca/dataset/short-term-rentals-registration/">City of Toronto register</a>. A registration is different from a platform listing, active booking or unique dwelling. A file date is the city’s resource update date. The map shows the last saved version for that date. Earlier checks remain in the <a href="https://github.com/jsdyer/stayregister/tree/main/captures">archive</a>.</p>
+<p>For scale, divide a ward’s registrations by its occupied private dwellings in the 2021 Census and multiply by 1,000. This older denominator provides context, especially where housing grew rapidly. It cannot measure the percentage of today’s housing used for rentals. Tied values share rank. Bars use a linear scale and the map legend shows the colour intervals.</p>
+<p>City Planning’s <a href="https://open.toronto.ca/dataset/ward-profiles-25-ward-model/">25-ward profiles</a> use Statistics Canada’s 2021 Census custom tabulation, 25% sample, occupied private dwellings by structural type. City and ward totals may differ slightly due to rounding. The map uses simplified <a href="https://open.toronto.ca/dataset/city-wards/">City ward boundaries</a>. Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a>.</p>
+<p>All filters run in this browser. The archive saves aggregate counts and source fingerprints. It discards registration numbers and addresses. No City endorsement is implied.</p></details>
+<footer><strong>Keep exploring</strong><a href="https://coolcode.ca/housing-pulse/">Housing Pulse</a><a href="https://coolcode.ca/tenancyclock/">Tenancy Clock</a><a href="https://coolcode.ca/">CoolCode.ca</a></footer>
+</main></body></html>

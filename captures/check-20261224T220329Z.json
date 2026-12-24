@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=short-term-rentals-registration",
+      "sha256": "78302056f1b3bfba805db77ab9d293b9ed97ae063534d73fb8d3ee61bc7a278b",
+      "bytes": 6989,
+      "retrieved_utc": "2026-12-24T22:03:24+00:00"
+    },
+    {
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/2ab20f80-3599-486a-8f8a-9cb59117977c/resource/9c235257-b09f-441e-bcad-1495607f9a82/download/short-term-rental-registrations-data.csv",
+      "sha256": "74addc9293da3b0409f2d1349d1bfc4ad97d5d69feabfab4149edde1c8e26058",
+      "bytes": 735510,
+      "retrieved_utc": "2026-12-24T22:03:28+00:00"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "wards-c9a6ccb1329814aa.csv",
+      "sha256": "c9a6ccb1329814aab48c1905a3ad1a6373ac5993e8f96c46c080f31cbea5f41e",
+      "rows": 25
+    },
+    {
+      "file": "property_types-a7ff54ec9eb46e85.csv",
+      "sha256": "a7ff54ec9eb46e854ee0c16494c29db06e1b801cbe50c53eb6d03dd1ecde6c30",
+      "rows": 5
+    }
+  ]
+}

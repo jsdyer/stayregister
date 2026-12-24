@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "stayregister",
+  "title": "Stay Register",
+  "description": "Explore Toronto’s short-term rental registrations by ward. Compare raw counts and registrations per 1,000 occupied homes in 2021.",
+  "category": "places",
+  "tags": [
+    "Toronto",
+    "short-term",
+    "rental",
+    "Airbnb",
+    "licences",
+    "ward",
+    "map",
+    "housing",
+    "registration"
+  ],
+  "icon": "building-2",
+  "url": "/stayregister/",
+  "source": "https://github.com/jsdyer/stayregister",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Toronto’s register supplies ward totals. The 2021 Census supplies a fixed housing benchmark.",
+    "cadence": "Daily source checks"
   }
 }
