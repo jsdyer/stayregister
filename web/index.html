@@ -4,20 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Map Toronto short-term rental registrations by ward | Stay Register</title>
-<meta name="description" content="Explore Toronto’s short-term rental registrations by ward, compare counts with 2021 dwelling totals and follow changes in the city register.">
+<meta name="description" content="Guess the share of Toronto’s short-term rental registrations in each ward with 100 suitcases. Compare the map and rankings before and after adjusting for ward size.">
 <link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="game.css">
+<script defer src="data.js"></script><script type="module" src="app.js"></script>
 </head>
 <body>
 <header><div class="wrap">
 <nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a> / <strong>Stay Register</strong><span>By Jeffrey Dyer</span></nav>
-<div class="eyebrow">Toronto &nbsp; / &nbsp; Short-term rentals</div>
-<h1>Where are the short‑term rentals?</h1>
-<p>Pick a Toronto ward to see how many registrations it has. Then allow for the number of homes and see who moves up the list.</p>
-<small>No account · No tracking · Official sources</small></div></header>
+<div class="ticket-head">
+<div><h1>Toronto in <em>100 suitcases</em></h1>
+<p>Each suitcase is 1% of Toronto’s short-term rental registrations. Guess a ward’s share.</p>
+<small data-coolcode-commitments>No account · No tracking · Official sources</small></div>
+<svg aria-hidden="true" viewBox="0 0 330 154">
+<circle cx="245" cy="72" r="61" fill="#ffbf60"/>
+<path fill="#548d88" d="M47 129V80h25v19h10V55h21v25h23v20h31V65h21v22h14V44l21-19v68h14V65h15v34h38V53h20v76Z"/>
+<g stroke="#062d2d" stroke-width="3" stroke-linejoin="round" fill="#abe7cd">
+<path d="M125 133l8-87h6l10 87ZM136 5v48"/><rect x="130" y="26" width="12" height="15" rx="3"/><path d="M116 56h40l-6 11h-28Z" fill="#ffb267"/>
+<path d="M13 130h304m-249 8h110m38 0h90m-201 7h38m48 0h51" stroke="#8ac8b9" stroke-linecap="round"/>
+<path d="M39 129Q61 81 107 129ZM177 129V91h21v38m-14-29h8m-8 9h8M7 129V90l12-12 12 12v39"/>
+<g transform="rotate(9 255 100)">
+<path d="M231 78V59q0-8 7-8h31q7 0 7 8v19" stroke-width="7" fill="none"/>
+<rect x="205" y="69" width="104" height="64" rx="9" fill="#ff945f"/>
+<path d="M224 69v64m66-64v64" stroke-width="6" stroke="#8a453c"/>
+<rect x="238" y="84" width="39" height="25" rx="2" fill="#fff9df"/><path d="M245 93h20m-20 7h11"/>
+</g></g></svg></div>
+</div></header>
 <main class="wrap">
 <noscript>This map needs JavaScript. Download the <a href="registrations.csv">ward table</a> or <a href="property-types.csv">property types</a> instead.</noscript>
-<section aria-labelledby="mapTitle">
+<nav class="jump" aria-label="Explore the register" hidden>
+<button type="button" data-jump="play">Play 5 rounds</button>
+<button type="button" data-jump="map">Ward map</button>
+<button type="button" data-jump="compare">Compare two</button>
+</nav>
+<p id="missing" role="alert" hidden>That file date isn’t in the archive. The latest date is selected. Choose a different date to play.</p>
+<section id="game" aria-label="Suitcase challenge" tabindex="-1" hidden>
+ <div class="crew">
+  <label>Toronto ward<select id="station"></select></label>
+  <label>City file date<select id="flightDate"></select></label>
+ </div>
+ <div id="board" class="board">
+  <div class="belt">
+   <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0"><symbol id="bag" viewBox="0 0 32 30"><g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M11 7V2h10v5M8 24v5m16-5v5" fill="none" stroke-width="3"/><rect x="2" y="6" width="28" height="20" rx="4" fill="var(--case)"/><path d="M8 7v18M24 7v18" fill="none"/><rect x="12" y="12" width="8" height="5" rx="1" fill="currentColor" stroke="none" transform="rotate(-12 16 14)"/></g></symbol></svg>
+   <div id="cases" aria-hidden="true"></div>
+   <div class="legend"><span id="legendHere"></span><span id="legendOther"></span></div>
+  </div>
+  <div class="paper">
+   <div class="gauge"><b id="round"></b><div id="stamps" aria-hidden="true"></div></div>
+   <div id="challenge">
+    <h2 id="question" tabindex="-1"></h2>
+    <div class="adjust">
+     <button id="minus" aria-label="One fewer suitcase">−</button>
+     <label for="guess"><output id="chosenCount" for="guess"></output> <span>of 100</span></label>
+     <button id="plus" aria-label="One more suitcase">+</button>
+    </div>
+    <input id="guess" type="range" min="0" max="100" value="5" aria-label="Your guess in suitcases">
+    <div class="ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    <button class="primary" id="reveal">Check my guess</button>
+    <p class="hint" id="scoreRule"></p>
+   </div>
+   <div id="revealArea" hidden>
+    <h2 id="revealTitle" tabindex="-1"></h2>
+    <div class="bagsNumber"><strong id="actual"></strong> <span>of 100</span></div>
+    <p id="math"></p>
+    <p id="grade" role="status"></p>
+    <button class="primary" id="next"></button>
+   </div>
+  </div>
+ </div>
+ <div id="review" hidden><h3 id="finalScore"></h3><ol id="answers"></ol></div>
+ <div class="ticketFoot">
+  <div id="scope"></div>
+  <button id="copy">Copy link</button>
+ </div>
+ <div class="quick">
+  <button data-jump="map">Map this ward ↓</button><button data-jump="compare">Compare wards ↓</button>
+ </div>
+ <span role="status" id="copied"></span>
+ <p class="hint proof"><span id="proof"></span> <a id="recordLink">Selected result</a> · <a href="registrations.csv" download>Ward CSV</a> · <a href="https://open.toronto.ca/dataset/short-term-rentals-registration/">City register ↗</a></p>
+</section>
+<section aria-labelledby="mapTitle" id="wardMap" tabindex="-1">
 <div class="row"><h2 id="mapTitle">Toronto’s rental register</h2><b id="total"></b></div>
 <div class="controls">
 <div><label for="pick">Ward</label><select id="pick"></select></div>
@@ -25,7 +91,7 @@
 <div><label for="when">City file date</label><select id="when"></select></div>
 </div>
 <div class="grid">
-<figure><svg id="map" role="group" aria-label="Toronto wards. Select a shape or use the ward list above."></svg><figcaption id="key"></figcaption></figure>
+<figure><svg id="map" role="group" aria-label="Toronto wards. Select a shape or use the ward picker above."></svg><figcaption id="key"></figcaption></figure>
 <div class="inset" id="result" aria-live="polite">
 <div class="eyebrow" id="rank"></div>
 <h3 id="chosen"></h3>
@@ -35,8 +101,29 @@
 <p id="context"></p>
 </div>
 </div>
+<div class="duelNav"><button data-jump="play">Guess this ward ↑</button><button data-jump="compare">Compare two wards ↓</button></div>
 <p class="hint" id="limits">A registration can cover a room or an entire home. The city file tells us nothing about nights booked. The map uses the 25 city wards, with north at the top.</p>
 <p class="hint"><a href="https://open.toronto.ca/dataset/short-term-rentals-registration/">Toronto Open Data</a> · <span id="fresh"></span> · <a href="registrations.csv" download>Ward data (CSV)</a></p>
+</section>
+<section id="duel" tabindex="-1" aria-labelledby="duelTitle" hidden>
+ <div class="row"><h2 id="duelTitle">Which ward ranks higher?</h2><button id="flip">Try a rank reversal ↔</button></div>
+ <p id="duelDate"></p>
+ <div class="controls">
+  <div><label for="a">First ward</label><select id="a"></select></div>
+  <div><label for="b">Second ward</label><select id="b"></select></div>
+ </div>
+ <div class="metricPick" role="group" aria-label="Compare wards by">
+  <button id="counts">Total registrations</button><button id="rates">Per 1,000 homes</button>
+ </div>
+ <div id="duelBars">
+  <div class="duelRow"><div class="row"><b id="nameA"></b><strong id="amtA"></strong></div><div class="track"><div id="barA"></div></div><div id="labelA"></div></div>
+  <div class="duelRow"><div class="row"><b id="nameB"></b><strong id="amtB"></strong></div><div class="track"><div id="barB"></div></div><div id="labelB"></div></div>
+ </div>
+ <p id="lead" class="insight" role="status"></p>
+ <p class="hint">Compare registrations per 1,000 occupied private dwellings in the 2021 Census. This older benchmark helps account for ward size. It can’t measure today’s share of housing used for rentals.</p>
+ <p class="hint"><span id="duelProof"></span> <a href="registrations.csv">Ward CSV</a> · <a href="https://open.toronto.ca/dataset/ward-profiles-25-ward-model/">Census profiles, row 44 ↗</a> · <a href="https://open.toronto.ca/dataset/short-term-rentals-registration/">City register ↗</a></p>
+ <div class="duelNav"><button id="copyCompare">Copy comparison link</button><button data-jump="map">Map first ward</button><button data-jump="play">Guess first ward</button></div>
+ <span id="copiedCompare" role="status"></span>
 </section>
 <section><h2>How have the counts changed?</h2>
 <div id="compare" class="controls"><div><label for="base">Compare to</label><select id="base"></select></div><div><label for="end">Through</label><select id="end"></select></div></div>
@@ -44,7 +131,7 @@
 <div id="trend" class="bars"></div>
 <p class="hint">A net change can include additions, expirations or corrections. There’s no way to tell from these totals whether a home returned to long-term rental.</p>
 </section>
-<section><h2>All 25 wards, side by side</h2><p id="caption"></p>
+<section><h2>All wards, side by side</h2><p id="caption"></p>
 <div class="controls"><div><label for="filter">Find a ward</label><input id="filter" type="search" placeholder="Try Scarborough"></div><div><label for="sort">Order</label><select id="sort"><option value="high">Highest first</option><option value="low">Lowest first</option><option value="ward">Ward number</option></select></div></div>
 <div class="bars" id="list"></div></section>
 <section><h2>What kinds of properties are registered?</h2>
@@ -56,6 +143,6 @@
 <p>Count one row per unique registration in the <a href="https://open.toronto.ca/dataset/short-term-rentals-registration/">City of Toronto register</a>. A registration is different from a platform listing, active booking or unique dwelling. A file date is the city’s resource update date. The map shows the last saved version for that date. Earlier checks remain in the <a href="https://github.com/jsdyer/stayregister/tree/main/captures">archive</a>.</p>
 <p>For scale, divide a ward’s registrations by its occupied private dwellings in the 2021 Census and multiply by 1,000. This older denominator provides context, especially where housing grew rapidly. It cannot measure the percentage of today’s housing used for rentals. Tied values share rank. Bars use a linear scale and the map legend shows the colour intervals.</p>
 <p>City Planning’s <a href="https://open.toronto.ca/dataset/ward-profiles-25-ward-model/">25-ward profiles</a> use Statistics Canada’s 2021 Census custom tabulation, 25% sample, occupied private dwellings by structural type. City and ward totals may differ slightly due to rounding. The map uses simplified <a href="https://open.toronto.ca/dataset/city-wards/">City ward boundaries</a>. Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a>.</p>
-<p>All filters run in this browser. The archive saves aggregate counts and source fingerprints. It discards registration numbers and addresses. No City endorsement is implied.</p></details>
+<p>Each suitcase stands for one percentage point of the city total. We round a single ward’s share to the nearest whole suitcase. Independently rounded shares may not add to 100. One stamp means your guess was within one suitcase of the rounded answer. Changing the ward, city file date or view starts a fresh game. Guesses and stamps stay on this page until you leave or reload. Links can include public ward, date and display selections. All filters run in this browser. The archive saves aggregate counts and source fingerprints. It discards registration numbers and addresses. No City endorsement is implied.</p></details>
 <footer><strong>Keep exploring</strong><a href="https://coolcode.ca/housing-pulse/">Housing Pulse</a><a href="https://coolcode.ca/tenancyclock/">Tenancy Clock</a><a href="https://coolcode.ca/">CoolCode.ca</a></footer>
 </main></body></html>

@@ -1,7 +1,7 @@
 {
   "id": "stayregister",
   "title": "Stay Register",
-  "description": "Explore Toronto’s short-term rental registrations by ward. Compare raw counts and registrations per 1,000 occupied homes in 2021.",
+  "description": "Guess a Toronto ward’s share of short-term rental registrations with 100 suitcases. Explore the map or compare wards per 1,000 homes.",
   "category": "places",
   "tags": [
     "Toronto",
@@ -12,7 +12,13 @@
     "ward",
     "map",
     "housing",
-    "registration"
+    "registration",
+    "100 suitcases",
+    "quiz",
+    "Spadina-Fort York",
+    "Toronto Centre",
+    "University-Rosedale",
+    "short-term rental registration"
   ],
   "icon": "building-2",
   "url": "/stayregister/",

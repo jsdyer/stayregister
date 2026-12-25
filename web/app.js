@@ -1,3 +1,4 @@
+import { mount } from './game.mjs'
 'use strict';
 const $=s=>document.getElementById(s);
 const num=x=>x.toLocaleString('en-CA');
@@ -31,7 +32,7 @@ for(const k of wards){
  paths[k]=p;labels[k]=label;
 }
 map.append(...Object.values(paths),...Object.values(labels));
-function select(k){$('pick').value=k;render()}
+function select(k){$('pick').value=k;fromMap()}
 function row(target,name,amount,width,action,active){
  const node=tag(action?'button':'div','');
  if(action){node.onclick=action;node.setAttribute('aria-pressed',active)}
@@ -88,7 +89,7 @@ function render(){
  for(const [t,count] of Object.entries(r.types).sort((a,b)=>b[1]-a[1]))row('types',t+' · '+num(count),(100*count/total).toFixed(1)+'%',100*count/total);
  ranking();changes();
 }
-for(const id of ['pick','mode','when'])$(id).onchange=render;
+const fromMap=mount(STAYS,{$,day,num,options,show,render});
+for(const id of ['pick','mode','when'])$(id).onchange=fromMap;
 $('sort').onchange=ranking;$('filter').oninput=ranking;
 $('base').onchange=changes;$('end').onchange=changes;
-render();

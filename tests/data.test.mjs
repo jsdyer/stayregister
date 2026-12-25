@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,5 +15,5 @@ test('Static data, offline source receipt and browser syntax agree',()=>{
   assert.ok(Date.parse(status.checked_at)>=Date.parse(status.started_at));
   assert.ok(load('web/index.html').includes('data.js'));
   new vm.Script(src);
-  new vm.Script(load('web/app.js'));
+  for(const name of ['app.js','game.mjs','model.mjs'])execFileSync(process.execPath,['--check','--input-type=module'],{input:load('web/'+name)});
 });
