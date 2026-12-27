@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-27T18:28:08+00:00",
-  "started_at": "2026-12-27T18:28:07+00:00",
+  "checked_at": "2026-12-27T20:45:20+00:00",
+  "started_at": "2026-12-27T20:45:18+00:00",
   "source_scope": "Toronto’s register supplies ward totals. The 2021 Census supplies a fixed housing benchmark.",
   "programs": [
     "refresh.py"
   ],
-  "sha256": "5c1248b37e2c19f1129754c0baec550b3bb513855e0e2c42dd72d29ecf42c402"
+  "sha256": "7d57c17e16d53c5a64a9130567ffcee37772c8fc8ff7ab888c955c25ebb0ebb6"
 }
