@@ -99,3 +99,28 @@ resource_date,ward,name,registrations,occupied_private_dwellings_2021
 2026-12-27,23,Scarborough North,66,29545
 2026-12-27,24,Scarborough-Guildwood,72,36240
 2026-12-27,25,Scarborough-Rouge Park,85,32315
+2026-12-28,1,Etobicoke North,85,38135
+2026-12-28,2,Etobicoke Centre,145,45345
+2026-12-28,3,Etobicoke-Lakeshore,355,65575
+2026-12-28,4,Parkdale-High Park,400,49445
+2026-12-28,5,York South-Weston,159,45055
+2026-12-28,6,York Centre,138,41265
+2026-12-28,7,Humber River-Black Creek,74,37675
+2026-12-28,8,Eglinton-Lawrence,148,45910
+2026-12-28,9,Davenport,567,45670
+2026-12-28,10,Spadina-Fort York,2544,80730
+2026-12-28,11,University-Rosedale,788,53510
+2026-12-28,12,Toronto-St. Paul's,224,58110
+2026-12-28,13,Toronto Centre,923,68965
+2026-12-28,14,Toronto-Danforth,399,46235
+2026-12-28,15,Don Valley West,113,40030
+2026-12-28,16,Don Valley East,73,38285
+2026-12-28,17,Don Valley North,126,45780
+2026-12-28,18,Willowdale,277,50550
+2026-12-28,19,Beaches-East York,313,45705
+2026-12-28,20,Scarborough Southwest,184,41905
+2026-12-28,21,Scarborough Centre,99,40565
+2026-12-28,22,Scarborough-Agincourt,94,38345
+2026-12-28,23,Scarborough North,66,29545
+2026-12-28,24,Scarborough-Guildwood,72,36240
+2026-12-28,25,Scarborough-Rouge Park,85,32315
